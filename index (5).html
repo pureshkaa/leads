@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лиды · Климэйт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0d1c;
+    --panel: #12162a;
+    --panel-2: #171b34;
+    --line: #262c4d;
+    --text: #eef0fb;
+    --text-dim: #7d84ad;
+    --accent: #22d3ee;
+    --accent-2: #a855f7;
+    --accent-3: #ec4899;
+    --accent-dim: #2f5a75;
+    --ok: #34e0a1;
+    --warn: #ff5d7a;
+    --font-size: 14px;
+    --gap: 14px;
+    --radius: 8px;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+    --sans: 'Rajdhani', -apple-system, 'Segoe UI', sans-serif;
+    --display: 'Orbitron', 'Rajdhani', sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(168,85,247,.10) 0%, transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(34,211,238,.08) 0%, transparent 55%),
+      radial-gradient(1.6px 1.6px at 40px 60px, rgba(255,255,255,.55) 0%, transparent 100%),
+      radial-gradient(1.2px 1.2px at 160px 20px, rgba(255,255,255,.35) 0%, transparent 100%),
+      radial-gradient(1.4px 1.4px at 260px 140px, rgba(255,255,255,.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 320px 80px, rgba(255,255,255,.3) 0%, transparent 100%),
+      radial-gradient(1.3px 1.3px at 90px 190px, rgba(255,255,255,.3) 0%, transparent 100%),
+      var(--bg);
+    background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+    background-size: auto, auto, 360px 320px, 360px 320px, 360px 320px, 360px 320px, 360px 320px, auto;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:var(--font-size);
+    font-weight:500;
+    line-height:1.5;
+    min-height:100vh;
+    padding:28px 24px 80px;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:var(--gap);
+    max-width:1320px;
+    margin:0 auto 26px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:14px;}
+  .brand-mark{
+    width:46px; height:46px; border-radius:14px;
+    border:1px solid var(--line);
+    background:linear-gradient(145deg, rgba(34,211,238,.12), rgba(168,85,247,.12));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent); position:relative;
+    box-shadow: 0 0 18px rgba(34,211,238,.25), inset 0 0 12px rgba(168,85,247,.15);
+  }
+  .brand h1{
+    font-family:var(--display);
+    font-size:32px; margin:0; letter-spacing:.06em; font-weight:800;
+    background:linear-gradient(90deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 14px rgba(168,85,247,.35));
+  }
+  .brand .sub{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim);
+    text-transform:uppercase; letter-spacing:.16em; margin-top:3px;
+  }
+
+  .status-row{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  .status-pill{
+    font-family:var(--mono); font-size:11px; color:var(--text-dim);
+    display:flex; align-items:center; gap:7px;
+    padding:6px 10px; border:1px solid var(--line); border-radius:20px;
+    background:var(--panel);
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--text-dim); flex:none;}
+  .dot.live{background:var(--ok); box-shadow:0 0 0 3px rgba(52,224,161,.18); animation:pulse 2.4s infinite;}
+  .dot.err{background:var(--warn);}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 3px rgba(52,224,161,.18);}
+    50%{box-shadow:0 0 0 6px rgba(52,224,161,.05);}
+  }
+  .icon-btn{
+    width:34px; height:34px; border-radius:10px;
+    border:1px solid var(--line); background:var(--panel);
+    color:var(--text-dim); cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:all .15s ease; flex:none;
+  }
+  .icon-btn:hover{color:var(--accent); border-color:var(--accent-dim); box-shadow:0 0 12px rgba(34,211,238,.25);}
+  .icon-btn.pencil{color:var(--accent-3); border-color:rgba(236,72,153,.35);}
+  .icon-btn.pencil.active{background:rgba(236,72,153,.15); box-shadow:0 0 12px rgba(236,72,153,.35);}
+
+  /* ===== Layout ===== */
+  .layout{
+    max-width:1320px; margin:0 auto;
+    display:grid; grid-template-columns:220px 1fr; gap:24px;
+  }
+  @media (max-width:980px){ .layout{grid-template-columns:1fr;} }
+
+  /* ===== Dial (signature element) ===== */
+  .dial-card{
+    background:linear-gradient(160deg, var(--panel), var(--panel-2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 16px 18px;
+    text-align:center;
+    box-shadow: 0 0 30px rgba(34,211,238,.06), inset 0 0 40px rgba(168,85,247,.04);
+  }
+  .dial-wrap{position:relative; width:170px; height:170px; margin:0 auto 12px;
+    filter: drop-shadow(0 0 22px rgba(34,211,238,.55)) drop-shadow(0 0 10px rgba(236,72,153,.35));
+    animation: dialGlow 3s ease-in-out infinite;}
+  @keyframes dialGlow{
+    0%,100%{ filter: drop-shadow(0 0 22px rgba(34,211,238,.55)) drop-shadow(0 0 10px rgba(236,72,153,.35)); }
+    50%{ filter: drop-shadow(0 0 32px rgba(168,85,247,.7)) drop-shadow(0 0 16px rgba(236,72,153,.5)); }
+  }
+  .dial-label{
+    font-family:var(--display); font-size:11px; letter-spacing:.2em;
+    color:var(--text-dim); text-transform:uppercase; margin-bottom:14px;
+  }
+  .dial-center{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+  }
+  .dial-num{font-family:var(--display); font-size:32px; font-weight:800; color:var(--text);}
+  .dial-sub{font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-top:2px;}
+  .dial-ticks{
+    margin-top:10px; display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:10px; color:var(--text-dim);
+    padding:0 4px;
+  }
+  .cycle-days{
+    display:flex; justify-content:space-between; margin-top:16px;
+    border-top:1px solid var(--line); padding-top:12px;
+  }
+  .cycle-days span{
+    font-family:var(--mono); font-size:9.5px; color:var(--text-dim);
+    width:14%; text-align:center;
+  }
+  .cycle-days span.today{color:var(--accent); font-weight:700; text-shadow:0 0 8px rgba(34,211,238,.6);}
+
+  .planfact{margin-top:16px; text-align:left;}
+  .planfact-row{display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; color:var(--text-dim); margin-bottom:4px;}
+  .planfact-track{
+    position:relative; height:8px; border-radius:5px; background:var(--line); overflow:hidden;
+    margin-bottom:10px;
+  }
+  .planfact-fill{
+    position:absolute; inset:0; width:0%; border-radius:5px;
+    background:linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+    box-shadow:0 0 10px rgba(168,85,247,.6);
+    transition:width .5s ease;
+  }
+  .planfact-pct{font-family:var(--display); font-size:13px; font-weight:700; color:var(--accent-2); text-align:right;}
+
+  .stat-chips{display:flex; gap:8px; margin-bottom:14px;}
+  .stat-chip{
+    flex:1; border:1px solid var(--line); border-radius:8px; padding:8px 6px;
+    text-align:center; background:var(--panel-2);
+  }
+  .stat-chip-num{display:block; font-family:var(--display); font-size:18px; font-weight:800;}
+  .stat-chip-label{display:block; font-family:var(--mono); font-size:9px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.1em; margin-top:2px;}
+  .stat-chip.repeats .stat-chip-num{color:var(--ok); text-shadow:0 0 8px rgba(52,224,161,.4);}
+  .stat-chip.ads .stat-chip-num{color:var(--accent-3); text-shadow:0 0 8px rgba(236,72,153,.4);}
+
+  .planfact-list{margin-top:16px; border-top:1px solid var(--line); padding-top:12px; text-align:left;}
+  .pf-item{margin-bottom:9px;}
+  .pf-item-row{display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; margin-bottom:3px;}
+  .pf-item-name{color:var(--text); font-weight:600;}
+  .pf-item-nums{color:var(--text-dim);}
+  .pf-item-track{position:relative; height:5px; border-radius:4px; background:var(--line); overflow:hidden;}
+  .pf-item-fill{position:absolute; inset:0; width:0%; border-radius:4px; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:width .4s ease;}
+  .pf-item-fill.over{background:linear-gradient(90deg, var(--ok), var(--accent));}
+
+  /* ===== Main panel ===== */
+  .main-col{display:flex; flex-direction:column; gap:20px;}
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .panel-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; border-bottom:1px solid var(--line);
+    background:var(--panel-2);
+  }
+  .panel-head-left{display:flex; align-items:center; gap:10px;}
+  .panel-head h2{
+    font-family:var(--display);
+    font-size:12.5px; margin:0; text-transform:uppercase; letter-spacing:.14em;
+    color:var(--text-dim); font-weight:700;
+  }
+  .btn{
+    font-family:var(--sans); font-size:12px; font-weight:600; padding:7px 13px;
+    border-radius:20px; border:1px solid var(--line); background:transparent;
+    color:var(--text-dim); cursor:pointer; transition:all .15s ease;
+  }
+  .btn:hover{border-color:var(--accent-dim); color:var(--accent);}
+  .btn.primary{
+    background:linear-gradient(90deg, var(--accent), var(--accent-2));
+    color:#0a0d1c; border-color:transparent; font-weight:700;
+    box-shadow:0 0 14px rgba(168,85,247,.4);
+  }
+  .btn.primary:hover{filter:brightness(1.1);}
+  .btn.ghost{border-color:transparent;}
+
+  table{width:100%; border-collapse:collapse; font-family:var(--mono);}
+  th, td{
+    padding: calc(var(--gap) * 0.55) calc(var(--gap) * 0.6);
+    text-align:center; border-bottom:1px solid var(--line);
+    font-size:calc(var(--font-size) - 1px);
+    white-space:nowrap;
+  }
+  th{
+    color:var(--text-dim); font-weight:700; font-size:10.5px;
+    text-transform:uppercase; letter-spacing:.08em;
+    background:var(--panel-2); font-family:var(--display);
+  }
+  td.name-cell{text-align:left; font-family:var(--sans); font-weight:700; color:var(--text);}
+  td.name-cell .del{
+    opacity:0; margin-left:8px; color:var(--warn); cursor:pointer; font-size:12px;
+    display:none;
+  }
+  body.edit-active td.name-cell .del{display:inline;}
+  body.edit-active tr:hover td.name-cell .del{opacity:.6;}
+  body.edit-active td.name-cell .del:hover{opacity:1;}
+  tr:last-child td{border-bottom:none;}
+  tr.ad-row td{color:var(--text-dim);}
+  tr.ad-row td.name-cell{color:var(--accent-3); font-weight:700;}
+
+  .quota-input{
+    width:48px; background:transparent; border:1px solid transparent;
+    color:var(--text); font-family:var(--mono); text-align:center; border-radius:3px;
+    padding:3px 2px; font-size:inherit;
+  }
+  .quota-input:hover:not(:disabled), .quota-input:focus{border-color:var(--accent-dim); outline:none;}
+  .quota-input:disabled{
+    color:var(--text); cursor:default; opacity:1; pointer-events:none;
+  }
+  .actions-input:disabled{
+    color:var(--text-dim); cursor:default; opacity:1; pointer-events:none;
+    background:transparent !important; border-color:transparent !important;
+  }
+
+  .day-cell{color:var(--text-dim);}
+  .day-cell.has-count{color:var(--accent); font-weight:700; text-shadow:0 0 6px rgba(34,211,238,.4);}
+  .total-cell{color:var(--accent-2); font-weight:700;}
+  .rest-cell{font-weight:700;}
+  .rest-cell.done{color:var(--ok);}
+  .rest-cell.pending{color:var(--warn);}
+
+  .actions-cell{text-align:left; min-width:240px;}
+  .actions-input{
+    width:100%; background:var(--bg); border:1px solid var(--line);
+    color:#c9d6ff; font-family:var(--sans); font-size:14.5px; font-weight:600;
+    padding:8px 10px; border-radius:6px; resize:none; min-height:36px;
+    line-height:1.4;
+  }
+  .actions-input::-webkit-resizer{ background:transparent; }
+  .actions-input:focus{outline:none; border-color:var(--accent-3); box-shadow:0 0 8px rgba(236,72,153,.3);}
+  .save-flag{font-size:10px; color:var(--ok); font-family:var(--mono); margin-left:6px; opacity:0; transition:opacity .3s;}
+  .save-flag.show{opacity:1;}
+
+  tfoot td{
+    background:var(--panel-2); font-weight:700; color:var(--text);
+    border-top:1px solid var(--line); border-bottom:none;
+  }
+
+  .add-row{
+    padding:12px 18px; display:none; gap:8px; border-top:1px solid var(--line); flex-wrap:wrap;
+  }
+  .add-row.visible{display:flex;}
+  .add-row input{
+    background:var(--bg); border:1px solid var(--line); color:var(--text);
+    padding:7px 10px; border-radius:6px; font-family:var(--sans); font-size:12.5px;
+  }
+  .add-row input[name="add-name"]{flex:1; min-width:120px;}
+  .add-row input[name="add-quota"]{width:80px;}
+
+  /* ===== Full leads list ===== */
+  .leads-body{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .leads-body.open{max-height:2000px; overflow:auto;}
+  .leads-table td, .leads-table th{white-space:normal; text-align:left;}
+  .leads-table td a{color:var(--accent); text-decoration:none;}
+  .leads-table td a:hover{text-decoration:underline;}
+  .badge{
+    display:inline-block; padding:2px 8px; border-radius:10px;
+    font-size:10px; font-family:var(--mono); text-transform:uppercase;
+  }
+  .badge.повтор{background:rgba(52,224,161,.15); color:var(--ok);}
+  .badge.реклама{background:rgba(236,72,153,.15); color:var(--accent-3);}
+  .leads-table th[data-sort]{cursor:pointer; user-select:none;}
+  .leads-table th[data-sort]:hover{color:var(--accent);}
+  .leads-table th.sorted-asc, .leads-table th.sorted-desc{color:var(--accent-2);}
+
+  /* ===== Settings drawer ===== */
+  .drawer-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.5);
+    opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:40;
+  }
+  .drawer-overlay.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:320px;
+    background:var(--panel); border-left:1px solid var(--line);
+    transform:translateX(100%); transition:transform .25s ease;
+    z-index:41; padding:22px 20px; overflow-y:auto;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer h3{
+    font-size:12px; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--text-dim); margin:22px 0 10px;
+  }
+  .drawer h3:first-of-type{margin-top:0;}
+  .field-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:10px;}
+  .field-row label{font-size:12.5px; color:var(--text);}
+  .field-row input[type="color"]{
+    width:36px; height:26px; border:none; border-radius:4px; background:none; cursor:pointer;
+  }
+  .field-row input[type="range"]{width:120px;}
+  .field-row select{
+    background:var(--bg); color:var(--text); border:1px solid var(--line);
+    border-radius:3px; padding:4px 6px; font-size:12px;
+  }
+  .drawer-close{
+    position:absolute; top:18px; right:16px; background:none; border:none;
+    color:var(--text-dim); font-size:20px; cursor:pointer;
+  }
+  .reset-link{
+    margin-top:26px; font-size:11px; color:var(--text-dim); cursor:pointer; text-decoration:underline;
+  }
+
+  .config-box{
+    background:var(--bg); border:1px solid var(--line); border-radius:3px;
+    padding:10px; margin-bottom:14px;
+  }
+  .config-box input{
+    width:100%; background:transparent; border:none; color:var(--text-dim);
+    font-family:var(--mono); font-size:10.5px; outline:none;
+  }
+  .config-box label{font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.08em;}
+
+  .foot-note{
+    max-width:1320px; margin:26px auto 0; text-align:center;
+    font-size:11px; color:var(--text-dim); font-family:var(--mono);
+  }
+
+  /* compact mode */
+  body.compact td, body.compact th{padding:4px 6px;}
+  body.compact .panel-head{padding:9px 14px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+        <!-- контур головы -->
+        <path d="M9 7 L17 17 L24 13 L31 17 L39 7 L41 25 L34 33 L24 40 L14 33 L7 25 Z"/>
+        <!-- внутренняя триангуляция -->
+        <path d="M9 7 L34 33 M39 7 L14 33 M17 17 L31 17 M24 13 L24 40 M7 25 L41 25 M17 17 L7 25 M31 17 L41 25 M14 33 L24 40 M34 33 L24 40"/>
+      </svg>
+    </div>
+    <div>
+      <h1>ЛИДЫ</h1>
+    </div>
+  </div>
+  <div class="status-row">
+    <div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusText">Подключение…</span></div>
+    <div class="status-pill" id="updatedAtPill">—</div>
+    <button class="icon-btn" id="refreshBtn" title="Обновить сейчас">⟳</button>
+    <button class="icon-btn pencil" id="editModeBtn" title="Редактировать квоты и действия">✎</button>
+    <button class="icon-btn" id="settingsBtn" title="Настройки внешнего вида">⚙</button>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- Signature dial -->
+  <div class="dial-card">
+    <div class="dial-label">Цикл недели</div>
+    <div class="dial-wrap">
+      <svg viewBox="0 0 170 170" width="170" height="170">
+        <defs>
+          <linearGradient id="dialGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#22d3ee"/>
+            <stop offset="55%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#ec4899"/>
+          </linearGradient>
+        </defs>
+        <circle cx="85" cy="85" r="72" fill="none" stroke="var(--line)" stroke-width="10"/>
+        <circle id="dialProgress" cx="85" cy="85" r="72" fill="none" stroke="url(#dialGradient)"
+          stroke-width="10" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="452"
+          transform="rotate(-90 85 85)"/>
+      </svg>
+      <div class="dial-center">
+        <div class="dial-num" id="dialTotal">0</div>
+        <div class="dial-sub" id="dialTarget">из 0</div>
+      </div>
+    </div>
+    <div class="stat-chips">
+      <div class="stat-chip repeats"><span class="stat-chip-num" id="repeatsCount">0</span><span class="stat-chip-label">Повторы</span></div>
+      <div class="stat-chip ads"><span class="stat-chip-num" id="adsCount">0</span><span class="stat-chip-label">Реклама</span></div>
+    </div>
+    <div class="cycle-days" id="cycleDaysRow">
+      <span>ЧТ</span><span>ПТ</span><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span>
+    </div>
+    <div class="planfact">
+      <div class="planfact-row"><span>ФАКТ / ПЛАН</span><span id="planFactNums">0 / 0</span></div>
+      <div class="planfact-track">
+        <div class="planfact-fill" id="planFactFill"></div>
+      </div>
+      <div class="planfact-pct" id="planFactPct">0%</div>
+    </div>
+    <div class="planfact-list" id="planFactList"></div>
+  </div>
+
+  <div class="main-col">
+
+    <!-- Quota table -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Квоты и прогресс</h2>
+        <span style="font-size:11px; color:var(--text-dim); font-family:'JetBrains Mono',monospace;" id="weekRange">—</span>
+      </div>
+      <table id="quotaTable">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Имя</th>
+            <th>Квота</th>
+            <th>ЧТ</th><th>ПТ</th><th>ПН</th><th>ВТ</th><th>СР</th><th>ЧТ</th>
+            <th>Итого</th><th>Остаток</th>
+            <th style="text-align:left;">Действия</th>
+          </tr>
+        </thead>
+        <tbody id="quotaBody"></tbody>
+        <tfoot>
+          <tr id="totalsRow"></tr>
+        </tfoot>
+      </table>
+      <div class="add-row" id="addRow">
+        <input type="text" name="add-name" id="addName" placeholder="Новое имя / категория">
+        <input type="number" name="add-quota" id="addQuota" placeholder="Квота" value="0">
+        <button class="btn primary" id="addManagerBtn">+ Добавить</button>
+      </div>
+    </div>
+
+    <!-- Full leads list -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Все лиды недели (<span id="leadsCount">0</span>)</h2>
+        <div class="panel-head-left">
+          <select class="btn" id="managerFilter" style="padding:7px 10px;">
+            <option value="">Все менеджеры</option>
+          </select>
+          <button class="btn" id="toggleLeadsBtn">Показать</button>
+        </div>
+      </div>
+      <div class="leads-body" id="leadsBody">
+        <table class="leads-table">
+          <thead><tr>
+            <th data-sort="number">№ ⇅</th>
+            <th data-sort="date">Дата ⇅</th>
+            <th data-sort="manager">Менеджер ⇅</th>
+            <th data-sort="type">Тип ⇅</th>
+            <th>Сделка</th>
+          </tr></thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="foot-note">Данные лидов — из Google Таблицы, в реальном времени · Квоты и действия — общие для всех, кто открыл эту ссылку</div>
+
+<!-- Settings drawer -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose">×</button>
+
+  <h3>Подключение</h3>
+  <div class="config-box">
+    <label>Apps Script URL (.../exec)</label><br>
+    <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/…/exec">
+  </div>
+
+  <h3>Внешний вид</h3>
+  <div class="field-row"><label>Акцент 1 (циан)</label><input type="color" id="colorAccent"></div>
+  <div class="field-row"><label>Акцент 2 (фиолет)</label><input type="color" id="colorAccent2"></div>
+  <div class="field-row"><label>Акцент 3 (розовый)</label><input type="color" id="colorAccent3"></div>
+  <div class="field-row"><label>Цвет фона</label><input type="color" id="colorBg"></div>
+  <div class="field-row"><label>Цвет панелей</label><input type="color" id="colorPanel"></div>
+  <div class="field-row"><label>Цвет текста</label><input type="color" id="colorText"></div>
+
+  <h3>Типографика</h3>
+  <div class="field-row"><label>Размер шрифта</label><input type="range" id="fontSize" min="11" max="18" value="14"></div>
+  <div class="field-row"><label>Отступы</label><input type="range" id="gapSize" min="6" max="22" value="14"></div>
+  <div class="field-row">
+    <label>Компактный режим</label>
+    <input type="checkbox" id="compactToggle">
+  </div>
+
+  <h3>Обновление</h3>
+  <div class="field-row">
+    <label>Автообновление</label>
+    <select id="pollInterval">
+      <option value="10000">10 сек</option>
+      <option value="20000" selected>20 сек</option>
+      <option value="60000">60 сек</option>
+      <option value="0">Выкл.</option>
+    </select>
+  </div>
+
+  <div class="reset-link" id="resetSettings">Сбросить внешний вид к исходному</div>
+</div>
+
+<script>
+/* ========================================================================
+   КОНФИГ
+   ======================================================================== */
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbwokZ1Q1hhxeM6fTzpo3oPkpEXZ8_6zpJRCRFgtzTWbltJ2KcakqALVvK4drOUoZTT-0Q/exec';
+const DAY_LABELS = ['ЧТ','ПТ','ПН','ВТ','СР','ЧТ'];
+// Смещения (в днях от начала цикла) для каждой отображаемой колонки.
+// Цикл: 0=Чт(старт) 1=Пт 2=Сб 3=Вс 4=Пн 5=Вт 6=Ср 7=Чт(конец, до 14:00)
+const DAY_OFFSETS = [0, 1, 4, 5, 6, 7];
+
+let state = {
+  leads: [],
+  managers: [],
+  weekStart: null,
+  weekEnd: null
+};
+let saveTimers = {};
+let editMode = false;
+let leadsSort = { key: 'number', dir: 1 };
+let leadsFilter = '';
+
+/* ========================================================================
+   НАСТРОЙКИ (localStorage, персональные для браузера)
+   ======================================================================== */
+const SETTINGS_KEY = 'leadsDashboardSettings_v2';
+const DEFAULT_SETTINGS = {
+  apiUrl: DEFAULT_API_URL,
+  accent: '#22d3ee',
+  accent2: '#a855f7',
+  accent3: '#ec4899',
+  bg: '#0a0d1c',
+  panel: '#12162a',
+  text: '#eef0fb',
+  fontSize: 14,
+  gap: 14,
+  compact: false,
+  pollInterval: 20000
+};
+
+function loadSettings(){
+  try{
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    return raw ? Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw)) : Object.assign({}, DEFAULT_SETTINGS);
+  }catch(e){ return Object.assign({}, DEFAULT_SETTINGS); }
+}
+function saveSettings(s){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+
+let settings = loadSettings();
+
+function applySettings(){
+  const root = document.documentElement.style;
+  root.setProperty('--accent', settings.accent);
+  root.setProperty('--accent-2', settings.accent2);
+  root.setProperty('--accent-3', settings.accent3);
+  root.setProperty('--bg', settings.bg);
+  root.setProperty('--panel', settings.panel);
+  root.setProperty('--text', settings.text);
+  root.setProperty('--font-size', settings.fontSize + 'px');
+  root.setProperty('--gap', settings.gap + 'px');
+  document.body.classList.toggle('compact', !!settings.compact);
+
+  document.getElementById('apiUrlInput').value = settings.apiUrl;
+  document.getElementById('colorAccent').value = settings.accent;
+  document.getElementById('colorAccent2').value = settings.accent2;
+  document.getElementById('colorAccent3').value = settings.accent3;
+  document.getElementById('colorBg').value = settings.bg;
+  document.getElementById('colorPanel').value = settings.panel;
+  document.getElementById('colorText').value = settings.text;
+  document.getElementById('fontSize').value = settings.fontSize;
+  document.getElementById('gapSize').value = settings.gap;
+  document.getElementById('compactToggle').checked = !!settings.compact;
+  document.getElementById('pollInterval').value = settings.pollInterval;
+}
+
+function apiUrl(){ return settings.apiUrl || DEFAULT_API_URL; }
+
+/* ========================================================================
+   ВРЕМЯ / НЕДЕЛЬНЫЙ ЦИКЛ (Europe/Moscow, Чт 14:00 → Чт 14:00)
+   ======================================================================== */
+function getMoscowParts(date){
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Moscow', hour12:false,
+    year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', weekday:'short'
+  });
+  const parts = {};
+  fmt.formatToParts(date).forEach(p => parts[p.type] = p.value);
+  return {
+    y:+parts.year, m:+parts.month, d:+parts.day,
+    hh:+parts.hour, mm:+parts.minute, weekday:parts.weekday
+  };
+}
+const WEEKDAY_INDEX = {Thu:0, Fri:1, Sat:2, Sun:3, Mon:4, Tue:5, Wed:6};
+
+function computeWeekWindow(now){
+  const p = getMoscowParts(now);
+  const todayIdx = WEEKDAY_INDEX[p.weekday]; // 0..6 relative to Thursday
+  // days back to most recent Thursday
+  let daysBack = todayIdx;
+  // If today IS Thursday but before 14:00 -> still previous cycle (7 days back)
+  if (todayIdx === 0 && p.hh < 14) daysBack = 7;
+  const anchorLocal = new Date(Date.UTC(p.y, p.m - 1, p.d, 11, 0, 0)); // 14:00 MSK = 11:00 UTC
+  const weekStart = new Date(anchorLocal.getTime() - daysBack * 86400000);
+  const weekEnd = new Date(weekStart.getTime() + 7 * 86400000);
+  return { weekStart, weekEnd };
+}
+
+function parseSheetDate(str){
+  // формат dd.mm.yyyy
+  if(!str) return null;
+  const m = String(str).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+  if(!m) return null;
+  return new Date(Date.UTC(+m[3], +m[2]-1, +m[1], 11, 0, 0)); // считаем как 14:00 MSK условно
+}
+
+function dayOffsetForDate(d, weekStart){
+  const diffMs = d.getTime() - weekStart.getTime();
+  return Math.floor(diffMs / 86400000);
+}
+
+/* ========================================================================
+   ЗАГРУЗКА ДАННЫХ
+   ======================================================================== */
+async function fetchData(){
+  setStatus('loading');
+  try{
+    const res = await fetch(apiUrl() + '?action=getData&_=' + Date.now());
+    const data = await res.json();
+    if(data.error){
+      setStatus('error', data.error);
+      return;
+    }
+    state.leads = data.leads || [];
+    state.managers = data.managers || [];
+    const win = computeWeekWindow(new Date());
+    state.weekStart = win.weekStart;
+    state.weekEnd = win.weekEnd;
+    render();
+    setStatus('live');
+    document.getElementById('updatedAtPill').textContent = 'обновлено ' + new Date().toLocaleTimeString('ru-RU');
+  }catch(err){
+    setStatus('error', err.message);
+  }
+}
+
+function setStatus(kind, msg){
+  const dot = document.getElementById('statusDot');
+  const txt = document.getElementById('statusText');
+  dot.className = 'dot' + (kind==='live' ? ' live' : kind==='error' ? ' err' : '');
+  if(kind==='loading') txt.textContent = 'Обновление…';
+  else if(kind==='live') txt.textContent = 'Онлайн';
+  else if(kind==='error') txt.textContent = 'Ошибка: ' + (msg||'—');
+}
+
+/* ========================================================================
+   ЛОГИКА ПОДСЧЁТА
+   ======================================================================== */
+function firstManagerName(raw){
+  if(!raw) return '';
+  return String(raw).split('/')[0].trim();
+}
+
+function computeCounts(managerName){
+  // Возвращает {perDay:[6], total}
+  const perDay = [0,0,0,0,0,0];
+  let total = 0;
+  const isAdRow = managerName === 'Реклама';
+
+  state.leads.forEach(lead => {
+    let matches = false;
+    if(isAdRow){
+      matches = (lead.type === 'Реклама');
+    } else {
+      if(lead.type === 'Реклама') return; // рекламные не считаем в личную квоту
+      matches = firstManagerName(lead.manager) === managerName;
+    }
+    if(!matches) return;
+
+    const d = parseSheetDate(lead.date);
+    if(!d || !state.weekStart) return;
+    const offset = dayOffsetForDate(d, state.weekStart);
+    total++;
+    const colIdx = DAY_OFFSETS.indexOf(offset);
+    if(colIdx >= 0){
+      perDay[colIdx]++;
+    } else if(offset === 2 || offset === 3){
+      // Сб/Вс без своей колонки — засчитываем в Итого, но кладём в соседний столбец для наглядности
+      if(offset === 2) perDay[1]++; // Сб -> Пт
+      else perDay[2]++; // Вс -> Пн
+    }
+  });
+
+  return { perDay, total };
+}
+
+/* ========================================================================
+   РЕНДЕР
+   ======================================================================== */
+function render(){
+  renderWeekRange();
+  renderQuotaTable();
+  renderDial();
+  renderLeadsTable();
+}
+
+function renderWeekRange(){
+  if(!state.weekStart) return;
+  const opts = {day:'2-digit', month:'2-digit', timeZone:'Europe/Moscow'};
+  const s = state.weekStart.toLocaleDateString('ru-RU', opts);
+  const e = state.weekEnd.toLocaleDateString('ru-RU', opts);
+  document.getElementById('weekRange').textContent = s + ' 14:00 → ' + e + ' 14:00 МСК';
+
+  // подсветка "сегодня" в полоске дней
+  const now = new Date();
+  const p = getMoscowParts(now);
+  let todayIdx = WEEKDAY_INDEX[p.weekday];
+  if(todayIdx === 0 && p.hh < 14) todayIdx = -1; // конец предыдущего цикла, не подсвечиваем
+  const spans = document.querySelectorAll('#cycleDaysRow span');
+  const mapToCol = {0:0, 1:1, 4:2, 5:3, 6:4}; // Thu/Fri/Mon/Tue/Wed -> col idx (0..4), последний Чт красим отдельно
+  spans.forEach((sp,i) => sp.classList.remove('today'));
+  if(todayIdx in mapToCol){
+    spans[mapToCol[todayIdx]].classList.add('today');
+  }
+}
+
+function renderQuotaTable(){
+  const body = document.getElementById('quotaBody');
+  body.innerHTML = '';
+
+  let sumQuota = 0, sumTotal = 0;
+  const sumPerDay = [0,0,0,0,0,0];
+
+  state.managers.forEach(m => {
+    const { perDay, total } = computeCounts(m.name);
+    const rest = total - (Number(m.quota)||0); // отрицательное = ещё нужно, положительное = перевыполнение
+    sumQuota += Number(m.quota)||0;
+    sumTotal += total;
+    perDay.forEach((v,i)=> sumPerDay[i]+=v);
+
+    const tr = document.createElement('tr');
+    if(m.name === 'Реклама') tr.classList.add('ad-row');
+
+    const dayCells = perDay.map(v => `<td class="day-cell ${v>0?'has-count':''}">${v}</td>`).join('');
+    const restClass = rest >= 0 ? 'done' : 'pending';
+    const dis = editMode ? '' : 'disabled';
+
+    tr.innerHTML = `
+      <td class="name-cell">${escapeHtml(m.name)}<span class="del" data-name="${escapeHtml(m.name)}" title="Удалить">✕</span></td>
+      <td><input class="quota-input" type="number" min="0" value="${Number(m.quota)||0}" data-name="${escapeHtml(m.name)}" data-field="quota" ${dis}></td>
+      ${dayCells}
+      <td class="total-cell">${total}</td>
+      <td class="rest-cell ${restClass}">${rest}</td>
+      <td class="actions-cell">
+        <textarea class="actions-input" rows="1" data-name="${escapeHtml(m.name)}" data-field="actions" placeholder="Что нужно сделать…" ${dis}>${escapeHtml(m.actions||'')}</textarea>
+        <span class="save-flag" data-flag="${escapeHtml(m.name)}">сохранено ✓</span>
+      </td>
+    `;
+    body.appendChild(tr);
+  });
+
+  const totalsRow = document.getElementById('totalsRow');
+  const dayTotals = sumPerDay.map(v=>`<td>${v}</td>`).join('');
+  totalsRow.innerHTML = `
+    <td style="text-align:left;">ИТОГО</td>
+    <td>${sumQuota}</td>
+    ${dayTotals}
+    <td>${sumTotal}</td>
+    <td>${sumTotal-sumQuota}</td>
+    <td></td>
+  `;
+
+  attachRowHandlers();
+}
+
+function escapeHtml(str){
+  return String(str||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderDial(){
+  const totalQuota = state.managers.reduce((s,m)=>s+(Number(m.quota)||0),0);
+  const totalLeads = state.managers.reduce((s,m)=> s + computeCounts(m.name).total, 0);
+  document.getElementById('dialTotal').textContent = totalLeads;
+  document.getElementById('dialTarget').textContent = 'из ' + totalQuota;
+
+  const circumference = 2*Math.PI*72;
+  const pct = totalQuota > 0 ? Math.min(1, totalLeads/totalQuota) : 0;
+  const offset = circumference * (1-pct);
+  const circle = document.getElementById('dialProgress');
+  circle.style.strokeDasharray = circumference;
+  circle.style.strokeDashoffset = offset;
+  circle.style.stroke = pct >= 1 ? 'var(--ok)' : 'url(#dialGradient)';
+
+  // Повторы / Реклама
+  const adsCount = state.leads.filter(l => l.type === 'Реклама').length;
+  const repeatsCount = state.leads.length - adsCount;
+  document.getElementById('repeatsCount').textContent = repeatsCount;
+  document.getElementById('adsCount').textContent = adsCount;
+
+  // Факт/План общий
+  const rawPct = totalQuota > 0 ? (totalLeads/totalQuota)*100 : 0;
+  const fillPct = Math.min(100, rawPct);
+  document.getElementById('planFactNums').textContent = totalLeads + ' / ' + totalQuota;
+  document.getElementById('planFactFill').style.width = fillPct + '%';
+  document.getElementById('planFactPct').textContent = Math.round(rawPct) + '%';
+  document.getElementById('planFactPct').style.color = rawPct >= 100 ? 'var(--ok)' : 'var(--accent-2)';
+
+  // По каждому источнику
+  const list = document.getElementById('planFactList');
+  list.innerHTML = state.managers.map(m => {
+    const { total } = computeCounts(m.name);
+    const quota = Number(m.quota)||0;
+    const p = quota > 0 ? (total/quota)*100 : (total>0 ? 100 : 0);
+    const fillCls = p >= 100 ? 'over' : '';
+    return `
+      <div class="pf-item">
+        <div class="pf-item-row">
+          <span class="pf-item-name">${escapeHtml(m.name)}</span>
+          <span class="pf-item-nums">${total} / ${quota} · ${Math.round(p)}%</span>
+        </div>
+        <div class="pf-item-track"><div class="pf-item-fill ${fillCls}" style="width:${Math.min(100,p)}%"></div></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderLeadsTable(){
+  const tbody = document.getElementById('leadsTableBody');
+
+  // заполняем фильтр менеджерами (первый по списку из "A/Б")
+  const filterSelect = document.getElementById('managerFilter');
+  const names = [...new Set(state.managers.map(m => m.name))];
+  const prevValue = filterSelect.value;
+  filterSelect.innerHTML = '<option value="">Все менеджеры</option>' +
+    names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+  filterSelect.value = names.includes(prevValue) ? prevValue : '';
+  leadsFilter = filterSelect.value;
+
+  let rows = [...state.leads];
+  if(leadsFilter){
+    if(leadsFilter === 'Реклама'){
+      rows = rows.filter(l => l.type === 'Реклама');
+    } else {
+      rows = rows.filter(l => l.type !== 'Реклама' && firstManagerName(l.manager) === leadsFilter);
+    }
+  }
+
+  const { key, dir } = leadsSort;
+  rows.sort((a,b) => {
+    let va = a[key], vb = b[key];
+    if(key === 'number'){ va = Number(va)||0; vb = Number(vb)||0; return (va-vb)*dir; }
+    if(key === 'date'){ va = parseSheetDate(a.date)||new Date(0); vb = parseSheetDate(b.date)||new Date(0); return (va-vb)*dir; }
+    va = String(va||'').toLowerCase(); vb = String(vb||'').toLowerCase();
+    return va.localeCompare(vb, 'ru') * dir;
+  });
+
+  document.getElementById('leadsCount').textContent = rows.length;
+  tbody.innerHTML = rows.map(l => `
+    <tr>
+      <td>${escapeHtml(l.number)}</td>
+      <td>${escapeHtml(l.date)}</td>
+      <td>${escapeHtml(l.manager)}</td>
+      <td><span class="badge ${String(l.type||'').toLowerCase()}">${escapeHtml(l.type)}</span></td>
+      <td><a href="${escapeHtml(l.deal)}" target="_blank" rel="noopener">${escapeHtml(l.deal)}</a></td>
+    </tr>
+  `).join('');
+
+  document.querySelectorAll('.leads-table th[data-sort]').forEach(th => {
+    th.classList.remove('sorted-asc','sorted-desc');
+    if(th.dataset.sort === key) th.classList.add(dir === 1 ? 'sorted-asc' : 'sorted-desc');
+  });
+}
+
+/* ========================================================================
+   ВЗАИМОДЕЙСТВИЕ: сохранение квот/действий, добавление/удаление
+   ======================================================================== */
+function attachRowHandlers(){
+  document.querySelectorAll('.quota-input').forEach(inp => {
+    inp.addEventListener('change', () => queueSave(inp.dataset.name, 'quota', inp.value));
+  });
+  document.querySelectorAll('.actions-input').forEach(inp => {
+    inp.addEventListener('input', () => queueSave(inp.dataset.name, 'actions', inp.value, 700));
+  });
+  document.querySelectorAll('.del').forEach(el => {
+    el.addEventListener('click', () => deleteManager(el.dataset.name));
+  });
+}
+
+function queueSave(name, field, value, delay){
+  clearTimeout(saveTimers[name+field]);
+  saveTimers[name+field] = setTimeout(() => doSaveManager(name, field, value), delay || 300);
+}
+
+async function doSaveManager(name, field, value){
+  const mgr = state.managers.find(m => m.name === name);
+  if(!mgr) return;
+  const updated = Object.assign({}, mgr, { [field]: field === 'quota' ? Number(value)||0 : value });
+  try{
+    await fetch(apiUrl(), {
+      method:'POST',
+      body: JSON.stringify({ action:'saveManager', manager: updated })
+    });
+    const idx = state.managers.findIndex(m=>m.name===name);
+    state.managers[idx] = updated;
+    if(field === 'quota'){ renderQuotaTable(); renderDial(); }
+    else{
+      const flag = document.querySelector(`.save-flag[data-flag="${CSS.escape(name)}"]`);
+      if(flag){ flag.classList.add('show'); setTimeout(()=>flag.classList.remove('show'), 1500); }
+    }
+  }catch(e){ console.error('Save failed', e); }
+}
+
+async function addManager(){
+  const nameInput = document.getElementById('addName');
+  const quotaInput = document.getElementById('addQuota');
+  const name = nameInput.value.trim();
+  if(!name) return;
+  if(state.managers.some(m=>m.name===name)){ alert('Такое имя уже есть'); return; }
+  const manager = { name, quota:Number(quotaInput.value)||0, actions:'' };
+  await fetch(apiUrl(), { method:'POST', body: JSON.stringify({ action:'saveManager', manager }) });
+  state.managers.push(manager);
+  nameInput.value=''; quotaInput.value='0';
+  renderQuotaTable(); renderDial();
+}
+
+async function deleteManager(name){
+  if(!confirm('Удалить "'+name+'" из дашборда?')) return;
+  await fetch(apiUrl(), { method:'POST', body: JSON.stringify({ action:'deleteManager', name }) });
+  state.managers = state.managers.filter(m=>m.name!==name);
+  renderQuotaTable(); renderDial();
+}
+
+/* ========================================================================
+   UI: настройки, полоса, кнопки
+   ======================================================================== */
+let pollTimer = null;
+function schedulePoll(){
+  clearInterval(pollTimer);
+  const ms = Number(settings.pollInterval)||0;
+  if(ms > 0){ pollTimer = setInterval(fetchData, ms); }
+}
+
+function bindUI(){
+  document.getElementById('refreshBtn').addEventListener('click', fetchData);
+  document.getElementById('settingsBtn').addEventListener('click', ()=>toggleDrawer(true));
+  document.getElementById('drawerClose').addEventListener('click', ()=>toggleDrawer(false));
+  document.getElementById('drawerOverlay').addEventListener('click', ()=>toggleDrawer(false));
+  document.getElementById('addManagerBtn').addEventListener('click', addManager);
+  document.getElementById('editModeBtn').addEventListener('click', toggleEditMode);
+
+  document.getElementById('toggleLeadsBtn').addEventListener('click', (e)=>{
+    const body = document.getElementById('leadsBody');
+    const open = body.classList.toggle('open');
+    e.target.textContent = open ? 'Скрыть' : 'Показать';
+  });
+
+  document.getElementById('managerFilter').addEventListener('change', (e)=>{
+    leadsFilter = e.target.value;
+    renderLeadsTable();
+  });
+
+  document.querySelectorAll('.leads-table th[data-sort]').forEach(th => {
+    th.addEventListener('click', ()=>{
+      const key = th.dataset.sort;
+      if(leadsSort.key === key){ leadsSort.dir *= -1; }
+      else { leadsSort = { key, dir: 1 }; }
+      renderLeadsTable();
+    });
+  });
+
+  const bind = (id, key, transform) => {
+    document.getElementById(id).addEventListener('input', (e)=>{
+      settings[key] = transform ? transform(e.target.value) : e.target.value;
+      applySettings(); saveSettings(settings);
+      if(key==='pollInterval') schedulePoll();
+    });
+  };
+  bind('apiUrlInput','apiUrl');
+  bind('colorAccent','accent');
+  bind('colorAccent2','accent2');
+  bind('colorAccent3','accent3');
+  bind('colorBg','bg');
+  bind('colorPanel','panel');
+  bind('colorText','text');
+  bind('fontSize','fontSize', v=>Number(v));
+  bind('gapSize','gap', v=>Number(v));
+  document.getElementById('compactToggle').addEventListener('change', (e)=>{
+    settings.compact = e.target.checked; applySettings(); saveSettings(settings);
+  });
+  document.getElementById('pollInterval').addEventListener('change', (e)=>{
+    settings.pollInterval = Number(e.target.value); saveSettings(settings); schedulePoll();
+  });
+  document.getElementById('apiUrlInput').addEventListener('change', fetchData);
+
+  document.getElementById('resetSettings').addEventListener('click', ()=>{
+    settings = Object.assign({}, DEFAULT_SETTINGS, { apiUrl: settings.apiUrl });
+    applySettings(); saveSettings(settings); schedulePoll();
+  });
+}
+
+function toggleEditMode(){
+  editMode = !editMode;
+  document.getElementById('editModeBtn').classList.toggle('active', editMode);
+  document.getElementById('addRow').classList.toggle('visible', editMode);
+  document.body.classList.toggle('edit-active', editMode);
+  renderQuotaTable();
+}
+
+function toggleDrawer(open){
+  document.getElementById('drawer').classList.toggle('open', open);
+  document.getElementById('drawerOverlay').classList.toggle('open', open);
+}
+
+/* ========================================================================
+   СТАРТ
+   ======================================================================== */
+applySettings();
+bindUI();
+fetchData();
+schedulePoll();
+</script>
+</body>
+</html>
